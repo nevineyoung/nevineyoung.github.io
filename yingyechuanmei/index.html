@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影业传媒免费版_影视宣发工具_在线选片剪辑平台</title>
+<meta name="description" content="影业传媒免费版为影视团队提供在线选片、宣发物料管理与短片剪辑协作能力，注册即用，覆盖项目规划、素材归档与放映排期等影视宣发全流程。">
+<meta name="keywords" content="影业传媒免费版,影视宣发工具,在线选片剪辑平台,影视项目管理">
+<link rel="canonical" href="https://www.yingyemedia.example/">
+<meta property="og:title" content="影业传媒免费版_影视宣发工具_在线选片剪辑平台">
+<meta property="og:description" content="影业传媒免费版为影视团队提供在线选片、宣发物料管理与短片剪辑协作能力，注册即用。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f3b73;
+  --brand-2:#2f6fb5;
+  --brand-soft:#e8f0fa;
+  --accent:#d4623f;
+  --accent-soft:#fdeee8;
+  --ink:#1b222c;
+  --ink-2:#4b5666;
+  --line:#d9e0ea;
+  --bg:#f5f7fb;
+  --bg-2:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,34,44,.08);
+  --shadow-lg:0 14px 40px rgba(27,34,44,.14);
+  --maxw:1160px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em;}
+p{margin:0 0 1em;}
+ul{padding-left:1.1em;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,4vw,32px);}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 16px;z-index:99;}
+.skip:focus{left:8px;top:8px;}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;height:68px;}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo:hover{text-decoration:none;}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;font-size:.86rem;font-weight:700;
+}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem;}
+.nav a{
+  color:var(--ink-2);padding:.5rem .7rem;border-radius:8px;font-size:.94rem;font-weight:500;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-soft);color:var(--brand);text-decoration:none;}
+.nav a[aria-current="true"]{color:var(--brand);background:var(--brand-soft);}
+.nav-cta{
+  background:var(--brand)!important;color:#fff!important;padding:.55rem 1rem!important;border-radius:999px;
+  font-weight:600!important;
+}
+.nav-cta:hover{background:#16305f!important;}
+.nav-toggle{
+  display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+  border-radius:10px;width:42px;height:42px;font-size:1.1rem;color:var(--ink);
+}
+@media(max-width:900px){
+  .nav-toggle{display:block;}
+  .nav{
+    position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.5rem .8rem 1rem;
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.8rem 1rem;}
+  .nav-cta{text-align:center;margin-top:.4rem;}
+}
+
+/* ===== Hero ===== */
+.hero{
+  background:
+    radial-gradient(1200px 460px at 85% -10%,rgba(47,111,181,.28),transparent 60%),
+    radial-gradient(700px 400px at 0% 110%,rgba(212,98,63,.20),transparent 60%),
+    linear-gradient(160deg,#12274b 0%,#1f3b73 55%,#2a5a9a 100%);
+  color:#fff;padding:clamp(48px,7vw,88px) 0 clamp(56px,8vw,100px);
+  position:relative;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,52px);align-items:center;}
+.hero h1{font-size:clamp(1.9rem,4.4vw,2.9rem);letter-spacing:.5px;}
+.hero .kicker{
+  display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:2px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem;color:#cfe2ff;
+}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#d8e6f8;max-width:52ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.78rem 1.5rem;
+  font-weight:700;font-size:.96rem;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{transform:translateY(-2px);text-decoration:none;}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(212,98,63,.34);}
+.btn-primary:hover{background:#bf5533;}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.42);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem;}
+.hero-stats div{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:.8rem .9rem;
+}
+.hero-stats strong{display:block;font-size:1.35rem;color:#fff;}
+.hero-stats span{font-size:.82rem;color:#c3d6f0;}
+.hero-visual{
+  border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{order:-1;}
+}
+
+/* ===== Section base ===== */
+section{padding:clamp(48px,6vw,80px) 0;}
+.section-head{max-width:64ch;margin-bottom:2rem;}
+.section-head .tag{
+  font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--accent);
+  display:block;margin-bottom:.4rem;
+}
+.section-head h2{font-size:clamp(1.45rem,2.6vw,2rem);color:var(--brand);}
+.section-head p{color:var(--ink-2);}
+.bg-white{background:var(--bg-2);}
+
+/* ===== Cards / Grid ===== */
+.grid{display:grid;gap:1.1rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:1024px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:680px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#bcd2ee;}
+.card h3{font-size:1.08rem;color:var(--brand);margin-bottom:.4rem;}
+.card p{font-size:.94rem;color:var(--ink-2);margin-bottom:0;}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-size:1.2rem;margin-bottom:.8rem;
+}
+
+/* ===== Filter + search ===== */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.45rem 1rem;font-size:.9rem;font-weight:600;transition:all .15s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+.search-box{display:flex;gap:.5rem;margin-left:auto;}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;font-size:.92rem;
+  min-width:min(240px,60vw);background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(47,111,181,.16);}
+.empty-hint{color:var(--ink-2);font-size:.92rem;padding:1rem 0;display:none;}
+.empty-hint.show{display:block;}
+
+/* ===== Case list ===== */
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+}
+.case:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.case .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--brand-soft);}
+.case .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.case:hover .thumb img{transform:scale(1.06);}
+.case-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.case-body .meta{font-size:.8rem;color:var(--brand-2);font-weight:700;letter-spacing:.5px;}
+.case-body h3{font-size:1.02rem;margin:0;color:var(--ink);}
+.case-body p{font-size:.9rem;color:var(--ink-2);margin:0;flex:1;}
+.case-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.32rem .8rem;font-size:.82rem;font-weight:600;color:var(--ink-2);transition:all .16s;
+}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent);}
+.mini-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#b54a2c;}
+.mini-btn.saved{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand);}
+
+/* ===== Steps ===== */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.steps{grid-template-columns:1fr;}}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative;
+  box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.1rem;
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand);color:#fff;font-weight:800;font-size:.9rem;
+  box-shadow:0 6px 14px rgba(31,59,115,.3);
+}
+.step h3{margin-top:.5rem;font-size:1.02rem;color:var(--brand);}
+.step p{font-size:.92rem;color:var(--ink-2);margin:0;}
+
+/* ===== Split feature ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,48px);align-items:center;}
+@media(max-width:860px){.split{grid-template-columns:1fr;}}
+.split-img{border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);}
+.feature-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.8rem;}
+.feature-list li{
+  display:flex;gap:.7rem;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.85rem 1rem;font-size:.94rem;color:var(--ink-2);
+}
+.feature-list .dot{
+  flex:none;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font-size:.85rem;font-weight:800;
+}
+
+/* ===== Article ===== */
+.article-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+}
+.article-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.article-card time{font-size:.8rem;color:var(--accent);font-weight:700;}
+.article-card h3{font-size:1.02rem;margin:.35rem 0 .4rem;color:var(--ink);}
+.article-card p{font-size:.9rem;color:var(--ink-2);margin:0;}
+
+/* ===== FAQ ===== */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;
+  box-shadow:0 3px 14px rgba(27,34,44,.05);
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand);}
+.faq-q .sign{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:1rem;transition:transform .2s;}
+.faq-item.open .faq-q .sign{transform:rotate(45deg);background:var(--brand);color:#fff;}
+.faq-a{display:none;padding:0 1.1rem 1.1rem;color:var(--ink-2);font-size:.93rem;}
+.faq-item.open .faq-a{display:block;}
+
+/* ===== Comments ===== */
+.comment{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin-bottom:.7rem;
+  box-shadow:0 3px 14px rgba(27,34,44,.05);
+}
+.comment .who{font-weight:700;color:var(--brand);font-size:.95rem;}
+.comment .when{font-size:.78rem;color:var(--ink-2);margin-left:.5rem;}
+.comment p{font-size:.93rem;color:var(--ink-2);margin:.35rem 0 0;}
+.comment-form{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;}
+.comment-form input{
+  flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:.6rem .85rem;font-size:.93rem;
+}
+.comment-form input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,111,181,.15);}
+
+/* ===== CTA band ===== */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand) 0%,#2c5c9d 100%);
+  color:#fff;border-radius:22px;padding:clamp(28px,5vw,52px);text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{font-size:clamp(1.4rem,2.8vw,2rem);color:#fff;}
+.cta-band p{color:#d3e2f6;max-width:58ch;margin:0 auto 1.4rem;}
+.cta-band .btn-ghost{border-color:rgba(255,255,255,.55);}
+
+/* ===== Footer ===== */
+.site-footer{background:#111c30;color:#b8c6dc;padding:clamp(38px,5vw,56px) 0 24px;margin-top:0;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.6rem;}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+.site-footer a{color:#b8c6dc;font-size:.92rem;}
+.site-footer a:hover{color:#fff;}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;}
+.footer-about p{font-size:.92rem;color:#9fb1cc;max-width:42ch;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.85rem;color:#8fa2bf;
+}
+
+/* ===== Floating ===== */
+.to-top{
+  position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);
+  width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;
+  font-size:1.1rem;box-shadow:0 10px 24px rgba(31,59,115,.38);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:#16305f;}
+
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:#111c30;color:#fff;padding:.72rem 1.2rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .3s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="影业传媒免费版 首页">
+      <span class="logo-mark" aria-hidden="true">影</span>影业传媒免费版
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="展开或收起导航">☰</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <a href="#feature">核心能力</a>
+      <a href="#cases">项目案例</a>
+      <a href="#workflow">使用流程</a>
+      <a href="#insight">行业解读</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact" class="nav-cta">免费开通</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">FILM &amp; MEDIA · FREE EDITION</span>
+        <h1 id="heroTitle">影业传媒免费版：让影视宣发与选片协作，零门槛跑起来</h1>
+        <p class="lead">从剧本立项、素材归档到成片选审与放映排期，影业传媒免费版把影视团队最耗神的沟通环节搬进一个浏览器窗口。无需安装、无需服务器，注册即可创建项目空间，团队随时同步进度。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">立即免费开通</a>
+          <a class="btn btn-ghost" href="#feature">查看功能清单</a>
+        </div>
+        <div class="hero-stats" role="list">
+          <div role="listitem"><strong>12,600+</strong><span>已创建项目空间</span></div>
+          <div role="listitem"><strong>48 小时</strong><span>平均选片周期</span></div>
+          <div role="listitem"><strong>0 元</strong><span>基础功能永久开放</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1000&q=70" alt="影业传媒免费版工作台示意：摄影机与后期剪辑现场中团队协同推进影片项目" loading="eager" width="1000" height="667">
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="feature" class="bg-white" aria-labelledby="featureTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">核心能力</span>
+        <h2 id="featureTitle">影业传媒免费版覆盖影视宣发的六个关键环节</h2>
+        <p>影视项目的推进依赖大量碎片化的沟通：选片意见、物料版本、渠道排期、审核反馈。影业传媒免费版把这些环节沉淀为可追溯的记录，让每一次判断都有出处，每一个版本都能回退。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎬</div>
+          <h3>在线选片与粗剪审看</h3>
+          <p>上传样片后自动生成多分辨率预览，导演、制片、宣发负责人可在时间轴上逐帧批注，批注自动汇总成修改清单，避免邮件来回确认版本。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🗂️</div>
+          <h3>素材库与版本归档</h3>
+          <p>按项目、场次、镜头三级结构整理素材，支持标签检索与版本对比。摄影师交来的原始文件与后期使用的代理文件并列保存，交付节点一目了然。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📢</div>
+          <h3>宣发物料协同</h3>
+          <p>海报、预告片、剧照、短视频切条统一在物料面板管理，各渠道版本标注投放平台与上线时间，避免同一张物料误投多个平台。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📅</div>
+          <h3>放映排期与上映倒计时</h3>
+          <p>设置上映日期后自动倒推物料上线节点、点映排期与媒体沟通窗口，团队成员在同一个日历里查看待办，减少口头交接的遗漏。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">💬</div>
+          <h3>多方评论与决议留痕</h3>
+          <p>审片评论支持定位到具体时间码，意见可标记为采纳、待议或驳回，最终形成决议记录，方便后期复盘与跨团队交接。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔐</div>
+          <h3>权限分级与外链分享</h3>
+          <p>按角色分配查看、评论、下载权限；对外分享可设置有效期与访问密码，媒体与渠道方拿到的是受控链接，源文件不额外外流。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES with filter -->
+  <section id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">项目案例</span>
+        <h2 id="casesTitle">使用影业传媒免费版的真实类型项目</h2>
+        <p>无论是院线剧情片的后期冲刺，还是纪录片的长周期跟拍，或是品牌短片的快速交付，影业传媒免费版都能按项目体量灵活搭建工作空间。下面的案例可筛选、可搜索、可收藏。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="按项目类型筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="film" aria-pressed="false">院线电影</button>
+          <button class="chip" data-filter="doc" aria-pressed="false">纪录片</button>
+          <button class="chip" data-filter="ad" aria-pressed="false">品牌短片</button>
+          <button class="chip" data-filter="series" aria-pressed="false">剧集</button>
+        </div>
+        <div class="search-box">
+          <label class="skip" for="caseSearch">搜索项目案例</label>
+          <input id="caseSearch" type="search" placeholder="搜索项目名称或关键词" autocomplete="off">
+        </div>
+      </div>
+
+      <p class="empty-hint" id="emptyHint">没有匹配的项目，试试其他关键词或切换筛选条件。</p>
+
+      <div class="grid grid-2" id="caseGrid">
+        <article class="case" data-type="film" data-keywords="院线 剧情 后期 选片">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=70" alt="院线剧情片《长夜将尽》后期选片会议现场，团队在影业传媒免费版中比对剪辑版本" loading="lazy" width="900" height="563"></div>
+          <div class="case-body">
+            <span class="meta">院线电影 · 后期冲刺</span>
+            <h3>《长夜将尽》粗剪定版</h3>
+            <p>120 分钟片长、四个剪辑版本并行，团队用影业传媒免费版的时间码批注把 78 条意见压缩到 3 轮修改，粗剪定版比原计划提前 6 天。</p>
+            <div class="case-actions">
+              <button class="mini-btn like-btn" data-likes="42">赞 <span>42</span></button>
+              <button class="mini-btn save-btn">收藏</button>
+              <button class="mini-btn copy-btn" data-url="https://www.yingyemedia.example/#cases">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-type="doc" data-keywords="纪录片 跟拍 素材 归档">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=70" alt="纪录片摄制组在户外跟拍现场，素材通过影业传媒免费版按场次归档" loading="lazy" width="900" height="600"></div>
+          <div class="case-body">
+            <span class="meta">纪录片 · 长周期跟拍</span>
+            <h3>《山脊线》四季素材归档</h3>
+            <p>跨越 14 个月、九次进山拍摄，累计 6.2TB 素材按场次标签归档，后期团队在任何地点都能检索到指定镜头，避免了硬盘寄送的时间损耗。</p>
+            <div class="case-actions">
+              <button class="mini-btn like-btn" data-likes="27">赞 <span>27</span></button>
+              <button class="mini-btn save-btn">收藏</button>
+              <button class="mini-btn copy-btn" data-url="https://www.yingyemedia.example/#cases">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-type="ad" data-keywords="品牌 短片 宣发 物料">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=70" alt="品牌短片拍摄现场，摄影机取景画面与影业传媒免费版物料面板同步核对" loading="lazy" width="900" height="600"></div>
+          <div class="case-body">
+            <span class="meta">品牌短片 · 快速交付</span>
+            <h3>城市文旅宣传短片</h3>
+            <p>15 秒、30 秒、60 秒三个版本同步推进，宣发物料标注投放渠道与上线时间，客户在受控链接里直接确认终版，交付周期缩短至 9 个工作日。</p>
+            <div class="case-actions">
+              <button class="mini-btn like-btn" data-likes="35">赞 <span>35</span></button>
+              <button class="mini-btn save-btn">收藏</button>
+              <button class="mini-btn copy-btn" data-url="https://www.yingyemedia.example/#cases">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-type="series" data-keywords="剧集 排期 点映 上映">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=70" alt="剧集放映厅内部座位与银幕，排期信息在影业传媒免费版的日历中同步更新" loading="lazy" width="900" height="600"></div>
+          <div class="case-body">
+            <span class="meta">剧集 · 播出排期</span>
+            <h3>季播剧集宣发日历</h3>
+            <p>12 集内容按季度拆解宣发节点，点映、媒体沟通与平台上线倒计时统一在一张日历上，宣发负责人每日待办清晰可见。</p>
+            <div class="case-actions">
+              <button class="mini-btn like-btn" data-likes="19">赞 <span>19</span></button>
+              <button class="mini-btn save-btn">收藏</button>
+              <button class="mini-btn copy-btn" data-url="https://www.yingyemedia.example/#cases">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section id="workflow" class="bg-white" aria-labelledby="workflowTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">使用流程</span>
+        <h2 id="workflowTitle">四步完成一次完整的影视项目协作</h2>
+        <p>影业传媒免费版的设计原则是「先跑通，再优化」。新项目从建立空间到形成第一版可审成片，通常只需要半天时间。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>创建项目空间</h3>
+          <p>填写片名、类型、预计上映时间，系统自动生成标准目录结构与倒推排期，团队成员通过邀请链接加入。</p>
+        </article>
+        <article class="step">
+          <h3>上传素材与样片</h3>
+          <p>拖拽上传即可，系统自动转码为多档分辨率预览。上传过程中可持续添加场次标签，便于后期检索。</p>
+        </article>
+        <article class="step">
+          <h3>批量审看与批注</h3>
+          <p>成员在时间轴上添加带时间码的批注，标记采纳或待议；系统将意见自动汇总为可勾选的修改清单。</p>
+        </article>
+        <article class="step">
+          <h3>锁定版本并分享</h3>
+          <p>终版锁定后生成受控外链，可设置有效期与访问密码，媒体与渠道方直接查看，无需注册账号。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT feature -->
+  <section aria-labelledby="splitTitle">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:0;">
+          <span class="tag">为什么更快</span>
+          <h2 id="splitTitle">把沟通成本压缩在同一个上下文里</h2>
+          <p>影视项目最怕的不是创作分歧，而是分歧散落在聊天记录、邮件与临时会议里。影业传媒免费版把意见、素材与决议放在同一条时间线上，让讨论可追溯、可检索、可复用。</p>
+        </div>
+        <ul class="feature-list">
+          <li><span class="dot" aria-hidden="true">1</span><span><strong>时间码批注</strong>：每条意见都能定位到画面帧，新成员接手无需再听一遍口述记录。</span></li>
+          <li><span class="dot" aria-hidden="true">2</span><span><strong>版本树对比</strong>：粗剪、精剪、终版纵向排列，任意两个版本可并排比对。</span></li>
+          <li><span class="dot" aria-hidden="true">3</span><span><strong>决议沉淀</strong>：采纳的意见自动进入修改清单，驳回的意见保留理由，复盘时有据可依。</span></li>
+          <li><span class="dot" aria-hidden="true">4</span><span><strong>跨地协作</strong>：拍摄地、后期机房与宣发团队在不同城市，仍在同一份物料状态表上工作。</span></li>
+        </ul>
+      </div>
+      <div class="split-img">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=70" alt="后期剪辑机房中两台显示器并排比对剪辑版本，对应影业传媒免费版的版本对比功能" loading="lazy" width="1000" height="667">
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHT -->
+  <section id="insight" class="bg-white" aria-labelledby="insightTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">行业解读</span>
+        <h2 id="insightTitle">2026 年影视宣发的三个变化</h2>
+        <p>观众获取信息的方式越来越碎片，宣发窗口越来越短。对中小影视团队而言，工具的选择直接影响项目能否在有限预算内完成有效曝光。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="article-card">
+          <time datetime="2026-11-18">2026年11月18日</time>
+          <h3>宣发周期前置成为常态</h3>
+          <p>过去在上映前一个月启动宣发的做法正在改变，越来越多项目在拍摄期就同步准备物料切条。提前规划节点，意味着前期素材归档必须规范，否则后期很难快速调用。</p>
+        </article>
+        <article class="article-card">
+          <time datetime="2026-10-26">2026年10月26日</time>
+          <h3>小体量影片更依赖精准投放</h3>
+          <p>预算有限的影片不再追求全渠道覆盖，而是聚焦特定观众圈层。这就要求宣发物料具备快速裁切与多版本管理的条件，同一支素材要能适配不同长度的投放位。</p>
+        </article>
+        <article class="article-card">
+          <time datetime="2026-09-09">2026年9月9日</time>
+          <h3>远程审片成为默认选项</h3>
+          <p>异地团队、嘉宾与投资方参与审片已是普遍情况。带时间码的在线批注取代了线下看片会，也带来新的要求：访问权限、链接有效期与源文件保护需要同时考虑。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">常见问题</span>
+        <h2 id="faqTitle">关于影业传媒免费版，你可能想知道</h2>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">影业传媒免费版真的可以长期免费使用吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a">基础功能永久免费开放，包含项目空间创建、样片上传与预览、时间码批注、基础物料管理与受控外链分享。涉及超大容量存储、长周期归档与团队高级权限的部分提供可选增值服务，但核心协作流程不需要付费即可完整跑通。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">上传的素材会不会被其他人看到？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a">所有素材默认仅项目成员可见。团队可按角色分配查看、评论与下载权限；对外分享链接可设置有效期与访问密码，过期后自动失效。项目管理员还可以开启下载限制，让外部人员只能在线查看。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">支持哪些格式的样片与物料？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a">常见视频格式如 MP4、MOV、MKV 均支持上传，系统会自动转码为多档预览分辨率；图片支持 JPG、PNG、WEBP；文档类物料支持 PDF。转码完成后浏览器内直接播放，无需安装解码组件。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一个团队可以创建多个项目空间吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a">可以。影业传媒免费版允许同一账号下创建多个项目空间，适合同时推进不同影片或不同季度的品牌短片。每个空间独立管理成员与权限，互不干扰，便于按项目核算物料与排期。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">移动端可以参与审片吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a">可以。页面采用响应式布局，手机、平板与桌面端均可正常浏览与批注。移动端适合查看物料状态、回复意见与确认终版；大批量素材上传建议在桌面端完成。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENTS -->
+  <section class="bg-white" aria-labelledby="commentTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">同行反馈</span>
+        <h2 id="commentTitle">来自影视从业者的使用评价</h2>
+      </div>
+      <div id="commentList">
+        <div class="comment">
+          <span class="who">林知远</span><span class="when">独立导演</span>
+          <p>以前剪到第三版就说不清改了什么，现在时间码批注列出来一目了然，和摄影指导沟通的效率高了很多。</p>
+        </div>
+        <div class="comment">
+          <span class="who">周宜珊</span><span class="when">制片统筹</span>
+          <p>排期倒推这个功能很实用，上映日期一填，物料上线和点映窗口都自动排好，宣发跑起来不再临时救火。</p>
+        </div>
+        <div class="comment">
+          <span class="who">陈牧</span><span class="when">纪录片剪辑师</span>
+          <p>素材量大的项目最怕找不到镜头，按场次打标签之后，随便检索一个关键词就能定位到具体文件。</p>
+        </div>
+      </div>
+      <form class="comment-form" id="commentForm" novalidate>
+        <label class="skip" for="commentInput">输入你的使用感受</label>
+        <input id="commentInput" type="text" placeholder="写下你对影业传媒免费版的使用感受" maxlength="120" required>
+        <button class="btn btn-primary" type="submit">发布评论</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="ctaTitle">现在就开通你的影业传媒免费版工作空间</h2>
+        <p>三分钟创建项目，把下一支影片的选片、物料与排期放进同一个地方。基础功能永久免费，随时可以升级。</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn btn-primary" href="#top" id="startBtn">免费开通项目空间</a>
+          <a class="btn btn-ghost" href="#faq">先看看常见问题</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h3>影业传媒免费版</h3>
+        <p>影业传媒免费版是一套面向影视团队的在线协作平台，覆盖选片审看、素材归档、宣发物料与放映排期，帮助中小影视项目以更低成本完成从粗剪到上映的全流程协同。</p>
+      </div>
+      <div>
+        <h3>产品功能</h3>
+        <ul>
+          <li><a href="#feature">在线选片审看</a></li>
+          <li><a href="#feature">素材归档管理</a></li>
+          <li><a href="#feature">宣发物料协同</a></li>
+          <li><a href="#feature">放映排期日历</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>了解我们</h3>
+        <ul>
+          <li><a href="#cases">项目案例</a></li>
+          <li><a href="#workflow">使用流程</a></li>
+          <li><a href="#insight">行业解读</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li><a href="#contact">免费开通申请</a></li>
+          <li><a href="#contact">团队版咨询</a></li>
+          <li><a href="#contact">合作与媒体</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 影业传媒免费版 · 影视宣发协作平台</span>
+      <span>关键词：影业传媒免费版 / 影视宣发工具 / 在线选片剪辑平台</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "影业传媒免费版",
+  "alternateName": "影业传媒免费版影视宣发协作平台",
+  "url": "https://www.yingyemedia.example/",
+  "description": "影业传媒免费版为影视团队提供在线选片、宣发物料管理与短片剪辑协作能力，注册即用，覆盖项目规划、素材归档与放映排期等影视宣发全流程。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "影业传媒免费版",
+    "url": "https://www.yingyemedia.example/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.yingyemedia.example/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Mobile nav ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var primaryNav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = primaryNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  primaryNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 900){
+      primaryNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- Case filter + search ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .case'));
+  var searchInput = document.getElementById('caseSearch');
+  var emptyHint = document.getElementById('emptyHint');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var typeOk = (activeFilter === 'all') || card.getAttribute('data-type') === activeFilter;
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keywords')||'')).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = typeOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyHint.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 180);
+  });
+
+  /* ---------- Like / Save / Copy ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var isLiked = btn.classList.toggle('liked');
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-likes'), 10) || 0;
+      span.textContent = isLiked ? base + 1 : base;
+      toast(isLiked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var isSaved = btn.classList.toggle('saved');
+      btn.textContent = isSaved ? '已收藏' : '收藏';
+      toast(isSaved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.getAttribute('data-url') || location.href;
+      var done = function(){ toast('项目链接已复制到剪贴板'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done, function(){
+          fallbackCopy(url); done();
+        });
+      } else {
+        fallbackCopy(url); done();
+      }
+    });
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- Comment form ---------- */
+  var commentForm = document.getElementById('commentForm');
+  var commentInput = document.getElementById('commentInput');
+  var commentList = document.getElementById('commentList');
+  commentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = (commentInput.value || '').trim();
+    if(!val){
+      toast('请先填写评论内容');
+      commentInput.focus();
+      return;
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'comment';
+    var who = document.createElement('span');
+    who.className = 'who';
+    who.textContent = '访客用户';
+    var when = document.createElement('span');
+    when.className = 'when';
+    when.textContent = '刚刚';
+    var p = document.createElement('p');
+    p.textContent = val;
+    wrap.appendChild(who);
+    wrap.appendChild(when);
+    wrap.appendChild(p);
+    commentList.insertBefore(wrap, commentList.firstChild);
+    commentInput.value = '';
+    toast('评论已发布，感谢你的反馈');
+  });
+
+  /* ---------- Start button ---------- */
+  var startBtn = document.getElementById('startBtn');
+  startBtn.addEventListener('click', function(){
+    toast('已进入免费开通流程，请填写项目信息');
+  });
+
+  /* ---------- Back to top ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- Active nav highlight ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = '#' + entry.target.id;
+          navLinks.forEach(function(a){
+            a.setAttribute('aria-current', a.getAttribute('href') === id ? 'true' : 'false');
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
